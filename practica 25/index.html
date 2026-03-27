@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablas de Multiplicar (1 al 10)</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e3f2fd; /* Fondo azul muy claro */
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #1565c0; /* Azul oscuro */
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            background-color: #2196f3; /* Azul botón */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background-color: #1976d2; /* Azul más oscuro al pasar el ratón */
+        }
+
+        #contenedor-tablas {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Rejilla responsive */
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px; /* Ancho máximo para que no se estire demasiado */
+        }
+
+        /* Estilo para cada tarjeta de tabla */
+        .tabla-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .tabla-card h3 {
+            border-bottom: 2px solid #2196f3;
+            padding-bottom: 10px;
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+
+        .tabla-card p {
+            margin: 5px 0;
+            color: #333;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Generador de Tablas de Multiplicar</h1>
+    <button id="btn-generar">Generar tablas de multiplicar</button>
+    
+    <div id="contenedor-tablas"></div>
+
+    <script>
+        // Obtenemos las referencias a los elementos HTML
+        const botonGenerar = document.getElementById('btn-generar');
+        const contenedor = document.getElementById('contenedor-tablas');
+
+        // Escuchamos el evento click del botón
+        botonGenerar.addEventListener('click', () => {
+            // Limpiamos el contenedor por si ya había tablas generadas
+            contenedor.innerHTML = '';
+
+            // --- CICLOS ANIDADOS (LA CLAVE) ---
+
+            // CICLO EXTERNO: Controla qué tabla estamos generando (del 1 al 10)
+            for (let i = 1; i <= 10; i++) {
+                
+                // Creamos un contenedor (tarjeta) para la tabla del número i
+                const card = document.createElement('div');
+                card.classList.add('tabla-card'); // Le ponemos la clase de CSS
+
+                // Creamos el título de la tarjeta
+                const titulo = document.createElement('h3');
+                titulo.innerText = `Tabla del ${i}`;
+                card.appendChild(titulo); // Metemos el título en la tarjeta
+
+                // CICLO INTERNO: Controla los multiplicadores (del 1 al 10)
+                for (let j = 1; j <= 10; j++) {
+                    const resultado = i * j;
+                    
+                    // Creamos un párrafo para cada línea de la tabla
+                    const linea = document.createElement('p');
+                    linea.innerText = `${i} x ${j} = ${resultado}`;
+                    
+                    card.appendChild(linea); // Metemos la línea en la tarjeta
+                }
+
+                // Finalmente, metemos la tarjeta completa en el contenedor principal
+                contenedor.appendChild(card);
+            }
+        });
+    </script>
+</body>
+</html>
